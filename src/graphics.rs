@@ -2,7 +2,7 @@
 use egor_render::text::TextSystem;
 use egor_render::{
     ClipRect, MemoryHints, Msaa, Renderer, Shader, ShaderId, Space, Texture, TextureFilter,
-    TextureFormat, Uniform,
+    TextureFormat, TextureRegion, Uniform,
     batch::{BatchKey, BatchList, GeometryBatch},
     target::{OffscreenTarget, RenderTarget},
 };
@@ -344,6 +344,11 @@ impl<'a> Graphics<'a> {
     /// Replace a texture's pixels from raw RGBA bytes
     pub fn update_texture_raw(&mut self, texture: &Texture, w: u32, h: u32, data: &[u8]) {
         self.renderer.update_texture_raw(texture.id(), w, h, data);
+    }
+    /// Write a region of a texture from tightly packed RGBA8 rows, rebuilding its mip chain
+    pub fn write_texture_region(&mut self, texture: &Texture, region: TextureRegion, data: &[u8]) {
+        self.renderer
+            .write_texture_region(texture.id(), region, data);
     }
 
     /// Load a custom shader, binding the given uniform buffers when it draws

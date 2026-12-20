@@ -166,13 +166,10 @@ pub(crate) struct Gpu {
     pub queue: Queue,
 }
 
-/// Axis-aligned clip rectangle in framebuffer pixels, with a top-left origin.
-///
-/// Used to restrict a draw call to a sub-region of the target. Coordinates match
-/// Egor's screen space (y grows downward from the top-left corner), so a value
-/// derived from a screen-space [`crate::Renderer`] draw maps directly.
 /// Pixels to write into an existing texture
-#[derive(Clone, Copy)]
+///
+/// Coordinates are in texels with a top-left origin, and `data` rows are tightly packed RGBA8.
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub struct TextureRegion {
     pub x: u32,
     pub y: u32,
