@@ -697,6 +697,7 @@ impl Textures {
 #[cfg(test)]
 mod tests {
     use super::*;
+    #[cfg(feature = "png")]
     use image::{ExtendedColorType, ImageEncoder, codecs::png::PngEncoder};
 
     #[test]
@@ -705,6 +706,7 @@ mod tests {
         assert!(Textures::decode(&[]).is_none());
     }
 
+    #[cfg(feature = "png")]
     #[test]
     fn png_bytes_still_decode() {
         let mut png = Vec::new();
